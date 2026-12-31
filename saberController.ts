@@ -3,6 +3,7 @@ import { createWriteStream } from "node:fs";
 import { createInterface } from "node:readline";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PARAMETERS } from "./parameters.js";
 
 const DEFAULT_DEVICE_ADDRESS = "B0:A7:32:27:07:1A";
 const DEFAULT_PARAMETER = "HardwareVersion";
@@ -13,7 +14,6 @@ const ATTRIBUTE_UUID = /\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/i;
 const HEX_BYTE = /0x([0-9a-f]{2})/gi;
 const HEX_DUMP_LINE = /(?:^|\s)((?:[0-9a-f]{2}\s+){0,15}[0-9a-f]{2})(?:\s*:\s*|\s{2,})/i;
 const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
-const PARAMETER_NAME = /^[A-Za-z][A-Za-z0-9]*$/;
 const AUTHORIZED = /"Authorize"\s*:\s*"AccessAllowed"/;
 
 export function payloadFromLine(line: string): string | null {
@@ -362,11 +362,15 @@ async function main(args: string[]): Promise<void> {
     if (!BLUETOOTH_ADDRESS.test(deviceAddress)) {
         throw new Error("Bluetooth address must use the form AA:BB:CC:DD:EE:FF");
     }
-    const parameterName = args[1] ?? DEFAULT_PARAMETER;
+    const requestedParameterName = args[1] ?? DEFAULT_PARAMETER;
     const settingValue = args.length === 3 ? args[2] : null;
-    if (!PARAMETER_NAME.test(parameterName)) {
-        throw new Error("Parameter must be a simple name such as HardwareVersion");
+    const matchedParameter = PARAMETERS.find(
+        ({ parameter }) => parameter.toLowerCase() === requestedParameterName.toLowerCase(),
+    );
+    if (!matchedParameter) {
+        throw new Error(`Unsupported parameter: ${requestedParameterName}. See Parameters.md for the supported parameters.`);
     }
+    const parameterName = matchedParameter.parameter;
     const parameterValue = parameterValuePattern(parameterName);
 
     const bluetooth = new Bluetoothctl(deviceAddress);
