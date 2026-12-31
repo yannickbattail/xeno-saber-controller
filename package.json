@@ -23,7 +23,7 @@
     "build:watch": "tsc --watch",
     "start": "node ./dist/saberController.js",
     "test": "vitest run --coverage ./tests/",
-    "tester": "./tester.sh | npm run start",
+    "tester": "cat tester.txt | npm run start",
     "lint": "eslint --fix .",
     "format": "prettier --log-level error --write .",
     "depcheck": "depcheck --quiet --ignore-path=./.gitignore --ignores='@types/*,@vitest/coverage-v8,stylelint'",

@@ -11,6 +11,7 @@ export const BUILT_IN: BuiltInDef[] = [
   { parameter: "help", documentation: "Show help. @help [all]", callback: help },
   { parameter: "@help", documentation: "Show help. @help [all]", callback: help },
   { parameter: "@wait", documentation: "@wait milliseconds,", callback: wait },
+  { parameter: "@print", documentation: "Print a message to stderr in magenta.", callback: print },
 ];
 
 function help(param: string): void {
@@ -35,4 +36,8 @@ function help(param: string): void {
 function wait(param: string): Promise<void> {
   const milliseconds = parseInt(param, 10);
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+function print(message: string): void {
+  console.error(chalk.magenta(message));
 }
