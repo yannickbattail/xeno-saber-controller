@@ -2,12 +2,9 @@ import {createInterface} from "node:readline";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {PARAMETERS} from "./parameters.js";
-import {Bluetoothctl} from "./bluetoothctl.js";
+import {DeviceCommunication} from "./deviceCommunication.js";
 
-const HANDSHAKE_CHARACTERISTIC = "0000dae1-0000-1000-8000-00805f9b34fb";
-const SETTINGS_CHARACTERISTIC = "00003ab1-0000-1000-8000-00805f9b34fb";
 const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
-const AUTHORIZED = /"Authorize"\s*:\s*"AccessAllowed"/;
 
 function checkAndParseArgs(args: string[]): string {
     if (args.length !== 1) {
@@ -38,57 +35,10 @@ function parseSettingLine(line: string): [parameterName: string, settingValue: s
     return [matchedParameter.parameter, match[2]];
 }
 
-async function initializeDeviceConnection(bluetooth: Bluetoothctl, deviceAddress: string): Promise<void> {
-    await bluetooth.connect(deviceAddress, 30_000);
-    await bluetooth.enterGattMenu();
-
-    const attributes = await bluetooth.listAttributes();
-    await bluetooth.selectCharacteristic(HANDSHAKE_CHARACTERISTIC, attributes);
-    await bluetooth.writeJson("HandShake", "HelloDamien", "request");
-
-    await bluetooth.selectCharacteristic(SETTINGS_CHARACTERISTIC, attributes);
-    await bluetooth.writeJson("Authorize", "SaberOfDamien", "command");
-    await bluetooth.send("read");
-    const authorization = await bluetooth.awaitPayload("authorization response", AUTHORIZED, 10_000);
-    if (!AUTHORIZED.test(authorization)) {
-        throw new Error(`The device did not report Authorize=AccessAllowed: ${authorization}`);
-    }
-    console.log("Device authorized.");
-}
-
-async function wait(time: number) {
-  await new Promise((resolve) => setTimeout(resolve, time));
-}
-
-async function sendParameterToDevice(bluetooth: Bluetoothctl, parameterName: string, settingValue: string | null): Promise<void> {
-    await bluetooth.send("notify on");
-    await bluetooth.awaitOutput(
-        "notification setup",
-        (line) => line.includes("Notify started") || line.includes("Notifying: yes"),
-        10_000,
-    );
-
-    const jsonSettingValue = settingValue === null ? "" : parseJsonValue(settingValue);
-    console.log(`sending parameter ${parameterName}: ${settingValue}`);
-    await bluetooth.writeJson(parameterName, jsonSettingValue, "command");
-    await wait(1000);
-}
-
-function parseJsonValue(value: string): unknown {
-  if (value.length === 0) {
-    return value;
-  }
-  try {
-    return JSON.parse(value) as unknown;
-  } catch {
-    return value;
-  }
-}
-
 async function communicateWithDevice(deviceAddress: string): Promise<void> {
-    const bluetooth = new Bluetoothctl(deviceAddress);
+    const device = new DeviceCommunication();
     try {
-        await initializeDeviceConnection(bluetooth, deviceAddress);
+        await device.initConnection(deviceAddress);
         console.log("listening on stdin for paramters");
         const input = createInterface({ input: process.stdin, output: process.stdout, crlfDelay: Infinity });
         input.setPrompt("\x1b[34msaberController> \x1b[0m");
@@ -97,8 +47,8 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
             for await (const line of input) {
                 const setting = parseSettingLine(line);
                 if (setting) {
-                    const [parameterName, settingValue] = setting;
-                    await sendParameterToDevice(bluetooth, parameterName, settingValue);
+                    const [parameterName, parameterValue] = setting;
+                    await device.sendParameter(parameterName, parameterValue);
                 }
                 input.prompt();
             }
@@ -107,8 +57,7 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
             input.close();
         }
     } finally {
-        console.log("Disconnecting device.");
-        await bluetooth.close();
+        await device.closeConnection();
     }
 }
 
