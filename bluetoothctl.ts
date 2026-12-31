@@ -1,6 +1,7 @@
 import {ChildProcessWithoutNullStreams, spawn} from "node:child_process";
 import {createWriteStream} from "node:fs";
 import {createInterface} from "node:readline";
+import chalk from "chalk";
 
 const HANDSHAKE_CHARACTERISTIC = "0000dae1-0000-1000-8000-00805f9b34fb";
 const SETTINGS_CHARACTERISTIC = "00003ab1-0000-1000-8000-00805f9b34fb";
@@ -14,7 +15,7 @@ export class Bluetoothctl {
 
   private readonly deviceAddress: string;
   private readonly process: ChildProcessWithoutNullStreams;
-  private readonly log = createWriteStream("./output.log", {flags: "a"});
+  private readonly log = createWriteStream("./output.log", {flags: "w"});
   private readonly output = new LineQueue();
   private readonly started: Promise<void>;
   private readonly exited: Promise<void>;
@@ -62,14 +63,14 @@ export class Bluetoothctl {
 
   async connect(address: string, timeoutMs: number): Promise<void> {
     await this.send("scan on");
-    console.log("Scanning for Bluetooth devices...");
+    console.log(chalk.cyan("Scanning for Bluetooth devices..."));
     try {
       await this.awaitOutput(
         `discovery of ${address}`,
         (line) => line.toLowerCase().includes(address.toLowerCase()),
         timeoutMs,
       );
-      console.log(`Device found: ${address}`);
+      console.log(chalk.green(`Device found: ${address}`));
     } finally {
       await this.send("scan off");
     }
@@ -79,7 +80,7 @@ export class Bluetoothctl {
       (line) => line.includes("Connection successful") || line.includes("Connected: yes"),
       timeoutMs,
     );
-    console.log(`Device connected: ${address}`);
+    console.log(chalk.green(`Device connected: ${address}`));
   }
 
   async enterGattMenu(): Promise<void> {

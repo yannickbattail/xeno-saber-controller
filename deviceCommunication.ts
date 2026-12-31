@@ -1,3 +1,4 @@
+import chalk from "chalk";
 import {Bluetoothctl} from "./bluetoothctl.js";
 
 const HANDSHAKE_CHARACTERISTIC = "0000dae1-0000-1000-8000-00805f9b34fb";
@@ -29,7 +30,7 @@ export class DeviceCommunication {
             if (!AUTHORIZED.test(authorization)) {
                 throw new Error(`The device did not report Authorize=AccessAllowed: ${authorization}`);
             }
-            console.log("Device authorized.");
+            console.log(chalk.green("Device authorized."));
         } catch (error) {
             await this.closeConnection();
             throw error;
@@ -46,7 +47,7 @@ export class DeviceCommunication {
         );
 
         const jsonSettingValue = this.parseJsonValue(parameterValue);
-        console.log(`sending parameter ${parameterName}: ${parameterValue}`);
+        console.log(chalk.yellow(`sending parameter ${parameterName}: ${parameterValue}`));
         await bluetooth.writeJson(parameterName, jsonSettingValue, "command");
         await new Promise((resolve) => setTimeout(resolve, 1_000));
     }
@@ -57,7 +58,7 @@ export class DeviceCommunication {
             return;
         }
         this.bluetooth = null;
-        console.log("Disconnecting device.");
+        console.log(chalk.yellow("Disconnecting device."));
         await bluetooth.close();
     }
 

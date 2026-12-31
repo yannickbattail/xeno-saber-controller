@@ -30,7 +30,8 @@
     "check-updates": "npm-check-updates -u --reject typescript && npm update --save && npm i && npm dedupe && npm run check"
   },
   "dependencies": {
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "chalk": "^6.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

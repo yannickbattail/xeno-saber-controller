@@ -1,6 +1,7 @@
 import {createInterface} from "node:readline";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
+import chalk from "chalk";
 import {PARAMETERS} from "./parameters.js";
 import {DeviceCommunication} from "./deviceCommunication.js";
 
@@ -39,9 +40,9 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
     const device = new DeviceCommunication();
     try {
         await device.initConnection(deviceAddress);
-        console.log("listening on stdin for paramters");
+        console.log(chalk.cyan("listening on stdin for paramters"));
         const input = createInterface({ input: process.stdin, output: process.stdout, crlfDelay: Infinity });
-        input.setPrompt("\x1b[34msaberController> \x1b[0m");
+        input.setPrompt(chalk.blue("saberController> "));
         input.prompt();
         try {
             for await (const line of input) {
@@ -52,7 +53,7 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
                 }
                 input.prompt();
             }
-            console.log("closing ...");
+            console.log(chalk.yellow("closing ..."));
         } finally {
             input.close();
         }
@@ -68,7 +69,7 @@ async function main(args: string[]): Promise<void> {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
     void main(process.argv.slice(2)).catch((error: unknown) => {
-        console.error(error instanceof Error ? error.message : error);
+        console.error(chalk.red(error instanceof Error ? error.message : String(error)));
         process.exitCode = 1;
     });
 }
