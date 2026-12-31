@@ -6,8 +6,8 @@ name-based interpretations; the dump does not specify every parameter's firmware
 “App-observed” means the source connects the field to a screen or operation. “Inferred” means the purpose is suggested
 by its name and should be treated as tentative.
 
-| Parameter name                    | verifed | parameter type | documentation                                                                                                                                                             |
-|-----------------------------------|:-------:|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Parameter name                    | verifed | parameter type | documentation                                                                                                                                                                         |
+| --------------------------------- | :-----: | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Authorize`                       |   ✅    | `String`       | I used in the Authorization step an also `HandShake`. You dont need to use it.                                                                                                        |
 | `AwakenTime`                      |         | `int`          | Time value related to waking/awakening behavior; the trigger and units are not clear from the dump (inferred).                                                                        |
 | `BackgroundColor`                 |   ✅    | `String`       | change the color of the balde. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]                                                                              |
