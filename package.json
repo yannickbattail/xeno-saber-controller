@@ -23,6 +23,7 @@
     "build:watch": "tsc --watch",
     "start": "node ./dist/saberController.js",
     "test": "vitest run --coverage ./tests/",
+    "tester": "./tester.sh | npm run start",
     "lint": "eslint --fix script",
     "format": "prettier --log-level error --write script",
     "depcheck": "depcheck --quiet --ignore-path=./.gitignore --ignores='@types/*,@vitest/coverage-v8,stylelint'",
@@ -31,7 +32,8 @@
   },
   "dependencies": {
     "@types/node": "^26.6.6",
-    "chalk": "^6.0.1"
+    "chalk": "^6.0.1",
+    "node-ble": "^1.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
