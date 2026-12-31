@@ -66,6 +66,10 @@ export class DeviceCommunication {
         const jsonSettingValue = this.parseJsonValue(parameterValue);
         console.log(chalk.yellow(`sending parameter ${parameterName}: ${parameterValue}`));
         await this.writeJson(characteristic, parameterName, jsonSettingValue, "command");
+        if (this.settingsCharacteristic) {
+          const characteristicReturn = (await this.settingsCharacteristic.readValue()).toString("utf8");
+          console.log(`return ${characteristicReturn}`)
+        }
     }
 
     async closeConnection(): Promise<void> {

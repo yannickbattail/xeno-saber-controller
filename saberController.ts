@@ -24,14 +24,16 @@ function parseSettingLine(line: string): [parameterName: string, settingValue: s
     }
     const match = /^(\S+)\s+(.*)$/.exec(line);
     if (!match) {
-        throw new Error("Expected each stdin line in the form <parameter> <value>");
+        console.warn(chalk.yellow("Expected each stdin line in the form <parameter> <value>"));
+        return null;
     }
     const requestedParameterName = match[1];
     const matchedParameter = PARAMETERS.find(
         ({ parameter }) => parameter.toLowerCase() === requestedParameterName.toLowerCase(),
     );
     if (!matchedParameter) {
-        throw new Error(`Unsupported parameter: ${requestedParameterName}. See Parameters.md for the supported parameters.`);
+      console.warn(chalk.yellow(`Unsupported parameter: ${requestedParameterName}. See Parameters.md for the supported parameters.`));
+      return null;
     }
     return [matchedParameter.parameter, match[2]];
 }
