@@ -1,4 +1,5 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { createWriteStream } from "node:fs";
 import { createInterface } from "node:readline";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,6 +98,7 @@ class LineQueue {
 class Bluetoothctl {
     private readonly deviceAddress: string;
     private readonly process: ChildProcessWithoutNullStreams;
+    private readonly log = createWriteStream("./output.log", { flags: "a" });
     private readonly output = new LineQueue();
     private readonly started: Promise<void>;
     private readonly exited: Promise<void>;
@@ -121,7 +123,7 @@ class Bluetoothctl {
             const lines = createInterface({ input: stream });
             lines.on("line", (line) => {
                 this.output.offer(line);
-                console.log(`[bluetoothctl] ${line}`);
+                this.log.write(`${line}\n`);
             });
         }
     }
@@ -144,12 +146,14 @@ class Bluetoothctl {
 
     async connect(address: string, timeoutMs: number): Promise<void> {
         await this.send("scan on");
+        console.log("Scanning for Bluetooth devices...");
         try {
             await this.awaitOutput(
                 `discovery of ${address}`,
                 (line) => line.toLowerCase().includes(address.toLowerCase()),
                 timeoutMs,
             );
+            console.log(`Device found: ${address}`);
         } finally {
             await this.send("scan off");
         }
@@ -159,6 +163,7 @@ class Bluetoothctl {
             (line) => line.includes("Connection successful") || line.includes("Connected: yes"),
             timeoutMs,
         );
+        console.log(`Device connected: ${address}`);
     }
 
     async enterGattMenu(): Promise<void> {
@@ -222,10 +227,10 @@ class Bluetoothctl {
             }
         }
 
-        console.log(`GATT attributes found: ${pathsByUuid.size}`);
-        for (const uuid of [HANDSHAKE_CHARACTERISTIC, SETTINGS_CHARACTERISTIC]) {
-            console.log(`${uuid} -> ${pathsByUuid.get(uuid) ?? "not listed"}`);
-        }
+        // console.log(`GATT attributes found: ${pathsByUuid.size}`);
+        // for (const uuid of [HANDSHAKE_CHARACTERISTIC, SETTINGS_CHARACTERISTIC]) {
+        //     console.log(`${uuid} -> ${pathsByUuid.get(uuid) ?? "not listed"}`);
+        // }
         if (!pathsByUuid.has(HANDSHAKE_CHARACTERISTIC) || !pathsByUuid.has(SETTINGS_CHARACTERISTIC)) {
             const failure = lines.find((line) => {
                 const lower = line.toLowerCase();
@@ -250,11 +255,12 @@ class Bluetoothctl {
         );
     }
 
-    async writeJson(json: string, writeType: string): Promise<void> {
+    async writeJson(parameterName: string, value: unknown, writeType: string): Promise<void> {
+        const json = jsonMessage(parameterName, value);
         const payload = [...Buffer.from(json, "utf8")]
             .map((byte) => `0x${byte.toString(16).padStart(2, "0")}`)
             .join(" ");
-        console.log(`Writing payload: ${json}`);
+        // console.log(`Writing parameter ${parameterName} with value: ${JSON.stringify(value)}`);
         await this.send(`write "${payload}" 0 ${writeType}`);
         await this.awaitOutput("GATT write submission", (line) => line.includes("Attempting to write"), 5_000);
     }
@@ -315,6 +321,7 @@ class Bluetoothctl {
         if (!didExit) {
             this.process.kill();
         }
+        this.log.end();
     }
 
     async awaitOutput(action: string, condition: (line: string) => boolean, timeoutMs: number): Promise<void> {
@@ -369,16 +376,16 @@ async function main(args: string[]): Promise<void> {
 
         const attributes = await bluetooth.listAttributes();
         await bluetooth.selectCharacteristic(HANDSHAKE_CHARACTERISTIC, attributes);
-        await bluetooth.writeJson(jsonMessage("HandShake", "HelloDamien"), "request");
+        await bluetooth.writeJson("HandShake", "HelloDamien", "request");
 
         await bluetooth.selectCharacteristic(SETTINGS_CHARACTERISTIC, attributes);
-        await bluetooth.writeJson(jsonMessage("Authorize", "SaberOfDamien"), "command");
+        await bluetooth.writeJson("Authorize", "SaberOfDamien", "command");
         await bluetooth.send("read");
         const authorization = await bluetooth.awaitPayload("authorization response", AUTHORIZED, 10_000);
         if (!AUTHORIZED.test(authorization)) {
             throw new Error(`The device did not report Authorize=AccessAllowed: ${authorization}`);
         }
-        console.log("Authorization accepted.");
+        console.log("Device authorized.");
 
         await bluetooth.send("notify on");
         await bluetooth.awaitOutput(
@@ -388,7 +395,8 @@ async function main(args: string[]): Promise<void> {
         );
 
         const jsonSettingValue = settingValue === null ? "" : parseJsonValue(settingValue);
-        await bluetooth.writeJson(jsonMessage(parameterName, jsonSettingValue), "command");
+        console.log(`sending parameter ${parameterName}: ${settingValue}`);
+        await bluetooth.writeJson(parameterName, jsonSettingValue, "command");
         const response = await bluetooth.awaitPayload(`${parameterName} response`, parameterValue, 15_000);
         const value = parameterValue.exec(response);
         if (!value) {
