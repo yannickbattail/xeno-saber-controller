@@ -1,7 +1,7 @@
 {
   "name": "xeno-saber-controller",
   "description": "typescript console app to control xeno lightsabers",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "author": "XcinnaY",
   "maintainer": "XcinnaY",
   "license": "LGPL-3.0-or-later",
@@ -24,29 +24,29 @@
     "start": "node ./dist/saberController.js",
     "test": "vitest run --coverage ./tests/",
     "tester": "./tester.sh | npm run start",
-    "lint": "eslint --fix script",
-    "format": "prettier --log-level error --write script",
+    "lint": "eslint --fix .",
+    "format": "prettier --log-level error --write .",
     "depcheck": "depcheck --quiet --ignore-path=./.gitignore --ignores='@types/*,@vitest/coverage-v8,stylelint'",
     "check": "npm run depcheck && npm run format && npm run lint && npm run build && npm run test",
     "check-updates": "npm-check-updates -u --reject typescript && npm update --save && npm i && npm dedupe && npm run check"
   },
   "dependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "chalk": "^6.0.1",
     "node-ble": "^1.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "depcheck": "^1.4.7",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "npm-check-updates": "^23.1.1",
-    "prettier": "^3.10.1",
-    "stylelint": "^18.1.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.3.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.1"
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }
