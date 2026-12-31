@@ -3,6 +3,7 @@ import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import chalk from "chalk";
 import {PARAMETERS} from "./parameters.js";
+import {BUILT_IN} from "./builtIn.js";
 import {DeviceCommunication} from "./deviceCommunication.js";
 
 const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
@@ -22,20 +23,20 @@ function parseSettingLine(line: string): [parameterName: string, settingValue: s
     if (line.trim().length === 0) {
         return null;
     }
-    const match = /^(\S+)\s+(.*)$/.exec(line);
+    const match = /^(\S+)(?:\s+(.*))?$/.exec(line);
     if (!match) {
         console.warn(chalk.yellow("Expected each stdin line in the form <parameter> <value>"));
         return null;
     }
     const requestedParameterName = match[1];
-    const matchedParameter = PARAMETERS.find(
-        ({ parameter }) => parameter.toLowerCase() === requestedParameterName.toLowerCase(),
-    );
+    const matchesRequestedName = ({ parameter }: { parameter: string }) =>
+        parameter.toLowerCase() === requestedParameterName.toLowerCase();
+    const matchedParameter = PARAMETERS.find(matchesRequestedName) ?? BUILT_IN.find(matchesRequestedName);
     if (!matchedParameter) {
       console.warn(chalk.yellow(`Unsupported parameter: ${requestedParameterName}. See Parameters.md for the supported parameters.`));
       return null;
     }
-    return [matchedParameter.parameter, match[2]];
+    return [matchedParameter.parameter, match[2] ?? ""];
 }
 
 async function communicateWithDevice(deviceAddress: string): Promise<void> {
@@ -48,10 +49,15 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
         input.prompt();
         try {
             for await (const line of input) {
-                const setting = parseSettingLine(line);
-                if (setting) {
-                    const [parameterName, parameterValue] = setting;
-                    await device.sendParameter(parameterName, parameterValue);
+                const parameter = parseSettingLine(line);
+                if (parameter) {
+                    const [parameterName, parameterValue] = parameter;
+                    const builtIn = BUILT_IN.find(({ parameter }) => parameter === parameterName);
+                    if (builtIn) {
+                        await builtIn.callback(parameterValue);
+                    } else {
+                        await device.sendParameter(parameterName, parameterValue);
+                    }
                 }
                 input.prompt();
             }
