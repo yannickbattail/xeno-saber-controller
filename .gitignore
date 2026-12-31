@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+openscad-generate-*.tgz
+.idea
+.junie
+example/gen
