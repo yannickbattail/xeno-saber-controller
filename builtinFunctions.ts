@@ -33,3 +33,7 @@ export async function wait(_: SaberApi, param: string): Promise<void> {
 export async function print(_: SaberApi, message: string): Promise<void> {
   console.error(chalk.magenta(message));
 }
+
+export async function scan(api: SaberApi): Promise<void> {
+  await api.scan();
+}

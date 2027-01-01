@@ -3,6 +3,10 @@ import { DeviceCommunication } from "./deviceCommunication.js";
 export class SaberApi {
   constructor(private readonly device: DeviceCommunication) {}
 
+  async scan(): Promise<void> {
+    return this.device.scan();
+  }
+
   /** I used in the Authorization step an also `HandShake`. You dont need to use it. */
   async Authorize(value: string): Promise<void> {
     return this.send("Authorize", value);
