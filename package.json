@@ -22,7 +22,7 @@
     "build": "tsc",
     "build:watch": "tsc --watch",
     "start": "node ./dist/saberController.js",
-    "test": "vitest run --coverage ./tests/",
+    "test": "vitest run --coverage --exclude 'dist/**' ./tests/",
     "tester": "cat tester.txt | npm run start",
     "lint": "eslint --fix .",
     "format": "prettier --log-level error --write .",
