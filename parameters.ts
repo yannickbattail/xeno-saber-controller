@@ -20,7 +20,7 @@ export const PARAMETERS: ParameterDef[] = [
     callback: async (api, param) => {
       await api.Authorize(param);
     },
-    documentation: "I used in the Authorization step an also `HandShake`. You dont need to use it.",
+    documentation: "You dont need to use it. It is used in the Authorization step an also `HandShake`.",
   },
   {
     parameter: "AwakenTime",

@@ -3,7 +3,7 @@ import { PARAMETERS } from "./parameters.js";
 import { BUILT_IN } from "./builtIn.js";
 import { SaberApi } from "./saberApi.js";
 
-export function help(_: SaberApi, param: string): void {
+export async function help(_: SaberApi, param: string): Promise<void> {
   console.log(chalk.bold.cyan("built in commands:"));
   for (const { parameter, documentation } of BUILT_IN) {
     console.log(`  ${chalk.cyan(parameter)}: ${chalk.gray(documentation)}`);
@@ -22,11 +22,14 @@ export function help(_: SaberApi, param: string): void {
   }
 }
 
-export function wait(_: SaberApi, param: string): Promise<void> {
+export async function wait(_: SaberApi, param: string): Promise<void> {
   const milliseconds = parseInt(param, 10);
+  if (Number.isNaN(milliseconds)) {
+    console.error(chalk.red("argument must an integer."));
+  }
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-export function print(_: SaberApi, message: string): void {
+export async function print(_: SaberApi, message: string): Promise<void> {
   console.error(chalk.magenta(message));
 }

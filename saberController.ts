@@ -12,7 +12,7 @@ const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
 export type CommandDef = {
   parameter: string;
   documentation: string;
-  callback: (api: SaberApi, param: string) => void | Promise<void>;
+  callback: (api: SaberApi, param: string) => Promise<void>;
 };
 
 function checkAndParseArgs(args: string[]): string {
@@ -43,9 +43,7 @@ function parseSettingLine(line: string): { command: CommandDef; arg: string } | 
     ({ parameter }: { parameter: string }) => parameter.toLowerCase() === requestedParameterName.toLowerCase(),
   );
   if (!matchedParameter) {
-    console.warn(
-      chalk.yellow(`Unknown command: ${requestedParameterName}. See Parameters.md for the supported parameters.`),
-    );
+    console.warn(chalk.yellow(`Unknown command: ${requestedParameterName}. Type @help for the list of commands`));
     return null;
   }
   return { command: matchedParameter, arg: match[2] ?? "" };
@@ -56,7 +54,7 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
   try {
     await device.initConnection(deviceAddress);
     const api = new SaberApi(device);
-    console.log(chalk.cyan("listening on stdin for paramters"));
+    console.log(chalk.cyan(`Waiting for commands. type ${chalk.bold("@help")} for the list of commands`));
     const input = createInterface({ input: process.stdin, output: process.stdout, crlfDelay: Infinity });
     input.setPrompt(chalk.blue("saberController> "));
     input.prompt();
@@ -64,7 +62,9 @@ async function communicateWithDevice(deviceAddress: string): Promise<void> {
       for await (const line of input) {
         const command = parseSettingLine(line);
         if (command) {
-          command.command.callback(api, command.arg);
+          await command.command.callback(api, command.arg);
+        } else {
+          console.warn(chalk.yellow(`Unknown command. Type @help for the list of commands`));
         }
         input.prompt();
       }
