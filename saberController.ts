@@ -1,12 +1,19 @@
-import { createInterface } from "node:readline";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import {createInterface} from "node:readline";
+import {resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 import chalk from "chalk";
-import { PARAMETERS } from "./parameters.js";
-import { BUILT_IN } from "./builtIn.js";
-import { DeviceCommunication } from "./deviceCommunication.js";
+import {PARAMETERS} from "./parameters.js";
+import {BUILT_IN} from "./builtIn.js";
+import {DeviceCommunication} from "./deviceCommunication.js";
+import {SaberApi} from "./saberApi.js";
 
 const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
+
+export type CommandDef = {
+  parameter: string;
+  documentation: string;
+  callback: (api: SaberApi, param: string) => void | Promise<void>;
+};
 
 function checkAndParseArgs(args: string[]): string {
   if (args.length !== 1) {
@@ -21,7 +28,7 @@ function checkAndParseArgs(args: string[]): string {
   return deviceAddress;
 }
 
-function parseSettingLine(line: string): [parameterName: string, settingValue: string] | null {
+function parseSettingLine(line: string): {command: CommandDef, arg: string}| null {
   if (line.trim().length === 0) {
     return null;
   }
@@ -31,37 +38,32 @@ function parseSettingLine(line: string): [parameterName: string, settingValue: s
     return null;
   }
   const requestedParameterName = match[1];
-  const matchesRequestedName = ({ parameter }: { parameter: string }) =>
-    parameter.toLowerCase() === requestedParameterName.toLowerCase();
-  const matchedParameter = PARAMETERS.find(matchesRequestedName) ?? BUILT_IN.find(matchesRequestedName);
+  const commands: CommandDef[] = [...PARAMETERS, ...BUILT_IN];
+  const matchedParameter = commands.find(({parameter}: { parameter: string }) =>
+    parameter.toLowerCase() === requestedParameterName.toLowerCase());
   if (!matchedParameter) {
     console.warn(
-      chalk.yellow(`Unsupported parameter: ${requestedParameterName}. See Parameters.md for the supported parameters.`),
+      chalk.yellow(`Unknown command: ${requestedParameterName}. See Parameters.md for the supported parameters.`),
     );
     return null;
   }
-  return [matchedParameter.parameter, match[2] ?? ""];
+  return {command: matchedParameter, arg: match[2]??""};
 }
 
 async function communicateWithDevice(deviceAddress: string): Promise<void> {
   const device = new DeviceCommunication();
   try {
     await device.initConnection(deviceAddress);
+    const api = new SaberApi(device);
     console.log(chalk.cyan("listening on stdin for paramters"));
     const input = createInterface({ input: process.stdin, output: process.stdout, crlfDelay: Infinity });
     input.setPrompt(chalk.blue("saberController> "));
     input.prompt();
     try {
       for await (const line of input) {
-        const parameter = parseSettingLine(line);
-        if (parameter) {
-          const [parameterName, parameterValue] = parameter;
-          const builtIn = BUILT_IN.find(({ parameter }) => parameter === parameterName);
-          if (builtIn) {
-            await builtIn.callback(parameterValue);
-          } else {
-            await device.sendParameter(parameterName, parameterValue);
-          }
+        const command = parseSettingLine(line);
+        if (command) {
+          command.command.callback(api, command.arg);
         }
         input.prompt();
       }
