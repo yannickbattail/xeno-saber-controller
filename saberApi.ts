@@ -1,8 +1,7 @@
 import { DeviceCommunication } from "./deviceCommunication.js";
 
 export class SaberApi {
-  constructor(private readonly device: DeviceCommunication) {
-  }
+  constructor(private readonly device: DeviceCommunication) {}
 
   /** I used in the Authorization step an also `HandShake`. You dont need to use it. */
   Authorize(value: string): Promise<void> {

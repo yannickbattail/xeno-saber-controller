@@ -1,22 +1,22 @@
 import chalk from "chalk";
-import {PARAMETERS} from "./parameters.js";
-import {BUILT_IN} from "./builtIn.js";
-import {SaberApi} from "./saberApi.js";
+import { PARAMETERS } from "./parameters.js";
+import { BUILT_IN } from "./builtIn.js";
+import { SaberApi } from "./saberApi.js";
 
 export function help(_: SaberApi, param: string): void {
   console.log(chalk.bold.cyan("built in commands:"));
-  for (const {parameter, documentation} of BUILT_IN) {
+  for (const { parameter, documentation } of BUILT_IN) {
     console.log(`  ${chalk.cyan(parameter)}: ${chalk.gray(documentation)}`);
   }
 
   console.log(chalk.bold.cyan("saber commands:"));
-  for (const {parameter, documentation} of PARAMETERS.filter(({verified}) => verified)) {
+  for (const { parameter, documentation } of PARAMETERS.filter(({ verified }) => verified)) {
     console.log(`  ${chalk.cyan(parameter)}: ${chalk.gray(documentation)}`);
   }
 
   if (param === "all") {
     console.log(chalk.bold.cyan("UNVERIFIED saber commands (use at your own risk):"));
-    for (const {parameter, documentation} of PARAMETERS.filter(({verified}) => !verified)) {
+    for (const { parameter, documentation } of PARAMETERS.filter(({ verified }) => !verified)) {
       console.log(`  ${chalk.cyan(parameter)}: ${chalk.gray(documentation)}`);
     }
   }

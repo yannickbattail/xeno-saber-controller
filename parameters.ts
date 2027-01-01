@@ -1,4 +1,4 @@
-import {CommandDef} from "./saberController.js";
+import { CommandDef } from "./saberController.js";
 
 export type ParameterType = "String" | "boolean" | "int" | "JSONArray";
 
@@ -17,14 +17,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Authorize",
     type: "String",
     verified: true,
-    callback: async (api, param) => { await api.Authorize(param); },
+    callback: async (api, param) => {
+      await api.Authorize(param);
+    },
     documentation: "I used in the Authorization step an also `HandShake`. You dont need to use it.",
   },
   {
     parameter: "AwakenTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.AwakenTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.AwakenTime(parseInt(param));
+    },
     documentation:
       "Time value related to waking/awakening behavior; the trigger and units are not clear from the dump (inferred).",
   },
@@ -32,7 +36,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "BackgroundColor",
     type: "String",
     verified: true,
-    callback: async (api, param) => { await api.BackgroundColor(param); },
+    callback: async (api, param) => {
+      await api.BackgroundColor(param);
+    },
     documentation:
       "change the color of the blade. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]",
   },
@@ -40,14 +46,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "BattleMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.BattleMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.BattleMode(parseBoolean(param));
+    },
     documentation: "Enable a battle/combat mode; exact behavior depends on the saber firmware (inferred).",
   },
   {
     parameter: "BGMOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.BGMOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.BGMOn(parseBoolean(param));
+    },
     documentation:
       "Enable/disable background music playback (inferred; the sound enum includes a `track`/background-music event).",
   },
@@ -56,13 +66,17 @@ export const PARAMETERS: ParameterDef[] = [
     type: "boolean",
     verified: true,
     documentation: "play sound/effect. value 1 (0 do nothing)",
-    callback: async (api, param) => { await api.Blaster(parseBoolean(param))}
+    callback: async (api, param) => {
+      await api.Blaster(parseBoolean(param));
+    },
   },
   {
     parameter: "BlasterMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.BlasterMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.BlasterMode(parseBoolean(param));
+    },
     documentation:
       "Enable a blaster-style blade/operating mode; the manufacturer lists this among supported blade modes.",
   },
@@ -70,21 +84,27 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "BlockMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.BlockMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.BlockMode(parseBoolean(param));
+    },
     documentation: "Enable a blocking/deflection effect mode (inferred).",
   },
   {
     parameter: "Brightness",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.Brightness(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.Brightness(parseInt(param));
+    },
     documentation: "Blade brightness level; the manufacturer lists brightness adjustment as an app function.",
   },
   {
     parameter: "ButtonNum",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.ButtonNum(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.ButtonNum(parseInt(param));
+    },
     documentation:
       "Number of saber buttons; the settings screen maps `1` and `2` to single- and dual-button layouts (app-observed).",
   },
@@ -92,21 +112,27 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Clash",
     type: "boolean",
     verified: true,
-    callback: async (api, param) => { await api.Clash(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Clash(parseBoolean(param));
+    },
     documentation: "play clash/impact sound/effect. value 1 (0 do nothing)",
   },
   {
     parameter: "ClashOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.ClashOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.ClashOn(parseBoolean(param));
+    },
     documentation: "Likely enable flash-on-clash behavior, distinct from the `Clash` sound/effect toggle (inferred).",
   },
   {
     parameter: "ClashSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.ClashSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.ClashSensitivity(parseInt(param));
+    },
     documentation:
       "Sensitivity/threshold for detecting blade impacts or clashes; the exact scale is undocumented (inferred).",
   },
@@ -114,7 +140,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Countdown",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.Countdown(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Countdown(parseBoolean(param));
+    },
     documentation:
       "Enable/disable a countdown feature; what it counts down to is not established by the source (inferred).",
   },
@@ -122,49 +150,63 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "CurrentBlaster",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentBlaster(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentBlaster(parseInt(param));
+    },
     documentation: "Selected blaster sound/effect variant index (inferred).",
   },
   {
     parameter: "CurrentClash",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentClash(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentClash(parseInt(param));
+    },
     documentation: "Selected clash/impact sound/effect variant index (inferred).",
   },
   {
     parameter: "CurrentDrag",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentDrag(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentDrag(parseInt(param));
+    },
     documentation: "Selected drag sound/effect variant index (inferred).",
   },
   {
     parameter: "CurrentForce",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentForce(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentForce(parseInt(param));
+    },
     documentation: "Selected Force sound/effect variant index (inferred).",
   },
   {
     parameter: "CurrentLightEffect",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentLightEffect(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentLightEffect(parseInt(param));
+    },
     documentation: "Selected light/blade effect preset index (inferred).",
   },
   {
     parameter: "CurrentLockup",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentLockup(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentLockup(parseInt(param));
+    },
     documentation: "Selected lockup sound/effect variant index (inferred).",
   },
   {
     parameter: "CurrentMode",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentMode(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentMode(parseInt(param));
+    },
     documentation:
       "Currently selected operating mode index; the exact mode list is not documented in this field (inferred).",
   },
@@ -172,7 +214,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "CurrentPostOff",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentPostOff(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentPostOff(parseInt(param));
+    },
     documentation:
       "Selected post-shutdown tail sound/effect variant index (inferred from the `postoff` event name in the sound enum).",
   },
@@ -180,7 +224,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "CurrentSoundPackageNo",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.CurrentSoundPackageNo(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.CurrentSoundPackageNo(parseInt(param));
+    },
     documentation:
       "Index of the selected sound package/font; the model uses it as a fallback display number for the font name (app-observed).",
   },
@@ -188,14 +234,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Drag",
     type: "boolean",
     verified: true,
-    callback: async (api, param) => { await api.Drag(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Drag(parseBoolean(param));
+    },
     documentation: "play the drag sound/effect. value 1 start the effect, value 0 stop it",
   },
   {
     parameter: "FastColorChanging",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.FastColorChanging(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.FastColorChanging(parseBoolean(param));
+    },
     documentation:
       "Enable fast color-changing behavior (manufacturer describes fast color changing as a supported feature).",
   },
@@ -203,7 +253,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "FileID",
     type: "JSONArray",
     verified: false,
-    callback: async (api, param) => { await api.FileID(JSON.parse(param) as unknown[]); },
+    callback: async (api, param) => {
+      await api.FileID(JSON.parse(param) as unknown[]);
+    },
     documentation:
       "Identifier for the active custom function/profile file. The function screen updates it after a function upload (app-observed).",
   },
@@ -211,7 +263,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "fontname",
     type: "String",
     verified: false,
-    callback: async (api, param) => { await api.Fontname(param); },
+    callback: async (api, param) => {
+      await api.Fontname(param);
+    },
     documentation:
       "Display name of the current sound font/package; if empty, the model falls back to the current package number plus one (app-observed).",
   },
@@ -219,21 +273,27 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Force",
     type: "boolean",
     verified: true,
-    callback: async (api, param) => { await api.Force(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Force(parseBoolean(param));
+    },
     documentation: "play the Force sound/effect. value 1 (0 do nothing)",
   },
   {
     parameter: "GhostMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.GhostMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.GhostMode(parseBoolean(param));
+    },
     documentation: "Enable the board's Ghost blade/operating mode; visual behavior is firmware-specific.",
   },
   {
     parameter: "HardwareType",
     type: "String",
     verified: false,
-    callback: async (api, param) => { await api.HardwareType(param); },
+    callback: async (api, param) => {
+      await api.HardwareType(param);
+    },
     documentation:
       "Hardware/blade type. The settings screen displays `Pixel` or `RGB` and uses the type to adjust available settings (app-observed).",
   },
@@ -241,14 +301,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "HardwareVersion",
     type: "String",
     verified: false,
-    callback: async (api, param) => { await api.HardwareVersion(param); },
+    callback: async (api, param) => {
+      await api.HardwareVersion(param);
+    },
     documentation: "Hardware revision/version shown in the device settings screen (app-observed).",
   },
   {
     parameter: "IdleSleepTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.IdleSleepTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.IdleSleepTime(parseInt(param));
+    },
     documentation:
       "Idle duration before automatic sleep, likely distinct from the general `SleepTime`; units and exact behavior are undocumented (inferred).",
   },
@@ -256,35 +320,45 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "LightningMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.LightningMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.LightningMode(parseBoolean(param));
+    },
     documentation: "Enable a lightning-themed effect/mode (inferred).",
   },
   {
     parameter: "Lockup",
     type: "boolean",
     verified: true,
-    callback: async (api, param) => { await api.Lockup(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Lockup(parseBoolean(param));
+    },
     documentation: "play the lockup sound/effect. value 1 start the effect, value 0 stop it",
   },
   {
     parameter: "MainBlade",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.MainBlade(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.MainBlade(parseBoolean(param));
+    },
     documentation: "Main-blade enable/status flag (inferred; exact use is not visible in the dump).",
   },
   {
     parameter: "MainBladeLength",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.MainBladeLength(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.MainBladeLength(parseInt(param));
+    },
     documentation: "Configured length of the main blade; blade-length adjustment is listed as an app function.",
   },
   {
     parameter: "Matrix",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.Matrix(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Matrix(parseBoolean(param));
+    },
     documentation:
       "Matrix-related feature/mode flag; its exact meaning and supported hardware are not identified in the dump.",
   },
@@ -292,7 +366,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "MotionControl",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.MotionControl(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.MotionControl(parseBoolean(param));
+    },
     documentation:
       "Master enable/disable for motion controls; the manufacturer confirms motion control is configurable.",
   },
@@ -300,14 +376,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "MotorSpeed",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.MotorSpeed(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.MotorSpeed(parseInt(param));
+    },
     documentation: "Numeric motor-speed setting; the source does not identify the motor behavior or scale.",
   },
   {
     parameter: "OffTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.OffTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.OffTime(parseInt(param));
+    },
     documentation:
       "Timing value associated with an “off” action/effect; units and precise meaning are undocumented (inferred).",
   },
@@ -315,7 +395,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "OnTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.OnTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.OnTime(parseInt(param));
+    },
     documentation:
       "Timing value associated with an “on” action/effect; units and precise meaning are undocumented (inferred).",
   },
@@ -323,7 +405,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "Power",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.Power(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.Power(parseInt(param));
+    },
     documentation: "Numeric power-related setting; its precise meaning and scale are not established by the source.",
   },
   {
@@ -331,13 +415,17 @@ export const PARAMETERS: ParameterDef[] = [
     type: "boolean",
     verified: true,
     documentation: "Switch on or off the blade. values 0 or 1",
-    callback: async (api, param) => { await api.PowerOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.PowerOn(parseBoolean(param));
+    },
   },
   {
     parameter: "PreonTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.PreonTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.PreonTime(parseInt(param));
+    },
     documentation:
       "Timing value associated with the pre-ignition/pre-on effect; units and exact timing point are undocumented (inferred).",
   },
@@ -345,35 +433,45 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "PullPushSwitchOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.PullPushSwitchOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.PullPushSwitchOn(parseBoolean(param));
+    },
     documentation: "Enable a pull-then-push motion gesture (inferred; the specific saber action is not shown).",
   },
   {
     parameter: "PullSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.PullSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.PullSensitivity(parseInt(param));
+    },
     documentation: "Sensitivity threshold for pull-related motion recognition (inferred).",
   },
   {
     parameter: "PushPullSwitchOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.PushPullSwitchOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.PushPullSwitchOn(parseBoolean(param));
+    },
     documentation: "Enable a push-then-pull motion gesture (inferred; the specific saber action is not shown).",
   },
   {
     parameter: "PushSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.PushSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.PushSensitivity(parseInt(param));
+    },
     documentation: "Sensitivity threshold for push-related motion recognition (inferred).",
   },
   {
     parameter: "Reset",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.Reset(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.Reset(parseBoolean(param));
+    },
     documentation:
       "Reset command. The app writes `true` after changing `SoftwareType`; the exact reset scope is firmware-specific. The manufacturer separately lists one-key factory reset as a feature.",
   },
@@ -381,7 +479,9 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SaveCfg",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.SaveCfg(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.SaveCfg(parseBoolean(param));
+    },
     documentation:
       "Likely command to persist the current configuration; usage is not shown in the available app source (inferred from the name).",
   },
@@ -389,14 +489,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SideBlade",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.SideBlade(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.SideBlade(parseBoolean(param));
+    },
     documentation: "Enable/disable a secondary or side blade (inferred; likely hardware-dependent).",
   },
   {
     parameter: "SideBladeDelay",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SideBladeDelay(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SideBladeDelay(parseInt(param));
+    },
     documentation:
       "Delay associated with the side blade, likely its ignition timing; units/behavior are undocumented (inferred).",
   },
@@ -404,14 +508,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SideBladeLength",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SideBladeLength(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SideBladeLength(parseInt(param));
+    },
     documentation: "Configured length of the side blade (inferred).",
   },
   {
     parameter: "SleepTime",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SleepTime(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SleepTime(parseInt(param));
+    },
     documentation:
       "Time value related to sleep behavior; the trigger and units are not clear from the dump (inferred).",
   },
@@ -419,14 +527,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SmoothColorChanging",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.SmoothColorChanging(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.SmoothColorChanging(parseBoolean(param));
+    },
     documentation: "Enable smoother color transitions (inferred from the name; exact mode behavior is undocumented).",
   },
   {
     parameter: "SoftwareType",
     type: "String",
     verified: false,
-    callback: async (api, param) => { await api.SoftwareType(param); },
+    callback: async (api, param) => {
+      await api.SoftwareType(param);
+    },
     documentation:
       "Software/operating type selection. The app offers Pixel/RGB choices, writes this value, then sends `Reset` (app-observed).",
   },
@@ -434,28 +546,36 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SoftwareVersion",
     type: "String",
     verified: false,
-    callback: async (api, param) => { await api.SoftwareVersion(param); },
+    callback: async (api, param) => {
+      await api.SoftwareVersion(param);
+    },
     documentation: "Installed saber software/firmware version shown in the device settings screen (app-observed).",
   },
   {
     parameter: "SwingSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SwingSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SwingSensitivity(parseInt(param));
+    },
     documentation: "Sensitivity threshold for swing recognition (inferred).",
   },
   {
     parameter: "SwingSoundSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SwingSoundSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SwingSoundSensitivity(parseInt(param));
+    },
     documentation: "Sensitivity/threshold for swing-related sound response; exact scale is undocumented (inferred).",
   },
   {
     parameter: "SwingSoundSensitivityTotalCount",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.SwingSoundSensitivityTotalCount(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.SwingSoundSensitivityTotalCount(parseInt(param));
+    },
     documentation:
       "Additional model field associated by name with swing-sound sensitivity; it is not in `Type` and no usage clarifies whether this is a limit, count, or range.",
   },
@@ -463,91 +583,117 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "SwingSwitchOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.SwingSwitchOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.SwingSwitchOn(parseBoolean(param));
+    },
     documentation: "Enable swing-motion activation, likely swing-to-ignite (inferred).",
   },
   {
     parameter: "TorchMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.TorchMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.TorchMode(parseBoolean(param));
+    },
     documentation: "Enable a torch/flashlight mode (inferred).",
   },
   {
     parameter: "TotalBlaster",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalBlaster(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalBlaster(parseInt(param));
+    },
     documentation: "Number of available blaster variants (inferred).",
   },
   {
     parameter: "TotalClash",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalClash(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalClash(parseInt(param));
+    },
     documentation: "Number of available clash/impact variants (inferred).",
   },
   {
     parameter: "TotalDrag",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalDrag(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalDrag(parseInt(param));
+    },
     documentation: "Number of available drag variants (inferred).",
   },
   {
     parameter: "TotalForce",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalForce(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalForce(parseInt(param));
+    },
     documentation: "Number of available Force variants (inferred).",
   },
   {
     parameter: "TotalLightEffect",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalLightEffect(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalLightEffect(parseInt(param));
+    },
     documentation: "Number of available light/blade effect presets (inferred).",
   },
   {
     parameter: "TotalLockup",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalLockup(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalLockup(parseInt(param));
+    },
     documentation: "Number of available lockup variants (inferred).",
   },
   {
     parameter: "TotalMode",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalMode(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalMode(parseInt(param));
+    },
     documentation: "Number of available operating modes (inferred).",
   },
   {
     parameter: "TotalPostOff",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalPostOff(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalPostOff(parseInt(param));
+    },
     documentation: "Number of available post-shutdown variants (inferred).",
   },
   {
     parameter: "TotalSoundPackage",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TotalSoundPackage(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TotalSoundPackage(parseInt(param));
+    },
     documentation: "Number of available sound packages/fonts (inferred from the paired current/total fields).",
   },
   {
     parameter: "TwistOffSwitchOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.TwistOffSwitchOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.TwistOffSwitchOn(parseBoolean(param));
+    },
     documentation: "Enable twisting to turn the saber off (inferred).",
   },
   {
     parameter: "TwistOnSwitchOn",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.TwistOnSwitchOn(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.TwistOnSwitchOn(parseBoolean(param));
+    },
     documentation:
       "Enable twisting to turn the saber on (inferred; consistent with the manufacturer's listed motion-ignition features).",
   },
@@ -555,14 +701,18 @@ export const PARAMETERS: ParameterDef[] = [
     parameter: "TwistSensitivity",
     type: "int",
     verified: false,
-    callback: async (api, param) => { await api.TwistSensitivity(parseInt(param)); },
+    callback: async (api, param) => {
+      await api.TwistSensitivity(parseInt(param));
+    },
     documentation: "Sensitivity threshold for twist recognition (inferred).",
   },
   {
     parameter: "VelocityMode",
     type: "boolean",
     verified: false,
-    callback: async (api, param) => { await api.VelocityMode(parseBoolean(param)); },
+    callback: async (api, param) => {
+      await api.VelocityMode(parseBoolean(param));
+    },
     documentation:
       "Enable a velocity-responsive mode; the exact effect on sound or blade behavior is undocumented (inferred).",
   },
@@ -571,6 +721,8 @@ export const PARAMETERS: ParameterDef[] = [
     type: "int",
     verified: true,
     documentation: "Saber audio volume. integer range 0-100",
-    callback: async (api, param) => { await api.Volume(parseInt(param))}
+    callback: async (api, param) => {
+      await api.Volume(parseInt(param));
+    },
   },
 ];

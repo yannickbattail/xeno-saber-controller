@@ -1,11 +1,11 @@
-import {createInterface} from "node:readline";
-import {resolve} from "node:path";
-import {fileURLToPath} from "node:url";
+import { createInterface } from "node:readline";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import chalk from "chalk";
-import {PARAMETERS} from "./parameters.js";
-import {BUILT_IN} from "./builtIn.js";
-import {DeviceCommunication} from "./deviceCommunication.js";
-import {SaberApi} from "./saberApi.js";
+import { PARAMETERS } from "./parameters.js";
+import { BUILT_IN } from "./builtIn.js";
+import { DeviceCommunication } from "./deviceCommunication.js";
+import { SaberApi } from "./saberApi.js";
 
 const BLUETOOTH_ADDRESS = /[0-9a-f]{2}(?::[0-9a-f]{2}){5}/i;
 
@@ -28,7 +28,7 @@ function checkAndParseArgs(args: string[]): string {
   return deviceAddress;
 }
 
-function parseSettingLine(line: string): {command: CommandDef, arg: string}| null {
+function parseSettingLine(line: string): { command: CommandDef; arg: string } | null {
   if (line.trim().length === 0) {
     return null;
   }
@@ -39,15 +39,16 @@ function parseSettingLine(line: string): {command: CommandDef, arg: string}| nul
   }
   const requestedParameterName = match[1];
   const commands: CommandDef[] = [...PARAMETERS, ...BUILT_IN];
-  const matchedParameter = commands.find(({parameter}: { parameter: string }) =>
-    parameter.toLowerCase() === requestedParameterName.toLowerCase());
+  const matchedParameter = commands.find(
+    ({ parameter }: { parameter: string }) => parameter.toLowerCase() === requestedParameterName.toLowerCase(),
+  );
   if (!matchedParameter) {
     console.warn(
       chalk.yellow(`Unknown command: ${requestedParameterName}. See Parameters.md for the supported parameters.`),
     );
     return null;
   }
-  return {command: matchedParameter, arg: match[2]??""};
+  return { command: matchedParameter, arg: match[2] ?? "" };
 }
 
 async function communicateWithDevice(deviceAddress: string): Promise<void> {
