@@ -1,7 +1,7 @@
 {
   "name": "xeno-saber-controller",
   "description": "typescript console app to control xeno lightsabers",
-  "version": "0.9.3",
+  "version": "1.0.0",
   "author": "XcinnaY",
   "maintainer": "XcinnaY",
   "license": "LGPL-3.0-or-later",

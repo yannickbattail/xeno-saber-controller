@@ -1,8 +1,9 @@
 @print Il y a bien longtemps, dans une galaxie lointaine, très lointaine....
 @wait 6000
-LightOff
-BackgroundColor [0,0,255]
+volume 100
 LightOn
+@wait 500
+Color 0 0 255
 @print I have a bad feeling about this!
 @wait 2000
 Blaster
@@ -13,26 +14,26 @@ Blaster
 @print Hello there!
 @wait 2000
 @print General Kenobi!
-BackgroundColor [255,255,255]
+Color 255 255 255
 @wait 200
-BackgroundColor [0,0,255]
+Color 0 0 255
 @print Rejoint le coté obscure on a des cookies!
 @wait 2000
 @print Ha ok, miam!
 force
 @wait 1000
-BackgroundColor [50,0,200]
+Color 50 0 200
 @wait 1000
-BackgroundColor [100,0,150]
+Color 100 0 150
 @wait 1000
-BackgroundColor [150,0,100]
+Color 150 0 100
 @wait 1000
-BackgroundColor [200,0,50]
+Color 200 0 50
 @wait 1000
 @print NOOOOOOON c'est une chocolatine
 DragStart
 @wait 4000
-BackgroundColor [0,0,255]
+Color 0 0 255
 DragStop
 @wait 1000
 @print Crève pourriture de Sith!

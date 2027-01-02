@@ -44,6 +44,8 @@ describe("parameter callbacks", () => {
       LockupStop: "Lockup",
     };
     const fixedArguments: Record<string, unknown[]> = {
+      BackgroundColor: [200, 0, 255],
+      Color: [200, 0, 255],
       DragStart: [true],
       DragStop: [false],
       LightOff: [false],
@@ -61,7 +63,12 @@ describe("parameter callbacks", () => {
 
     for (const parameter of PARAMETERS) {
       const { api, methods } = createApiMock();
-      const { input, expected } = values[parameter.type];
+      const { input, expected } =
+        parameter.parameter === "BackgroundColor"
+          ? { input: "[200,0,255]", expected: [200, 0, 255] }
+          : parameter.parameter === "Color"
+            ? { input: "200 0 255", expected: [200, 0, 255] }
+          : values[parameter.type];
       await parameter.callback(api, input);
       const apiMethodName = apiMethodNames[parameter.parameter] ?? parameter.parameter;
       const method = [...methods.entries()].find(([name]) => name.toLowerCase() === apiMethodName.toLowerCase())?.[1];
@@ -72,10 +79,10 @@ describe("parameter callbacks", () => {
     }
   });
 
-  it("preserves empty string values", async () => {
+  it("parses BackgroundColor RGB values before dispatch", async () => {
     const { api, methods } = createApiMock();
-    await parameterFor("BackgroundColor").callback(api, "");
-    expect(methods.get("BackgroundColor")).toHaveBeenCalledWith("");
+    await parameterFor("BackgroundColor").callback(api, "[200,0,255]");
+    expect(methods.get("BackgroundColor")).toHaveBeenCalledWith(200, 0, 255);
   });
 
   it("converts boolean values to booleans", async () => {

@@ -29,8 +29,17 @@ export class SaberApi {
   }
 
   /** change the color of the balde. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255] */
-  async BackgroundColor(value: string): Promise<void> {
-    return this.send("BackgroundColor", value);
+  async BackgroundColor(red: number, green: number, blue: number): Promise<void> {
+    if (![red, green, blue].every((value) => Number.isInteger(value) && value >= 0 && value <= 255)) {
+      throw new Error("BackgroundColor values must be integers between 0 and 255.");
+    }
+    return this.send("BackgroundColor", [red, green, blue]);
+  }
+  async Color(red: number, green: number, blue: number): Promise<void> {
+    if (![red, green, blue].every((value) => Number.isInteger(value) && value >= 0 && value <= 255)) {
+      throw new Error("BackgroundColor values must be integers between 0 and 255.");
+    }
+    return this.BackgroundColor(red, green, blue);
   }
 
   /**
@@ -593,6 +602,9 @@ export class SaberApi {
 
   /** Saber audio volume. integer range 0-100 */
   async Volume(value: number): Promise<void> {
+    if (!Number.isInteger(value) || value < 0 || value > 100) {
+      throw new Error("Volume must be an integer between 0 and 100.");
+    }
     return this.send("Volume", value);
   }
 

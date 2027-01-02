@@ -37,7 +37,19 @@ export const PARAMETERS: ParameterDef[] = [
     type: "String",
     verified: true,
     callback: async (api, param) => {
-      await api.BackgroundColor(param);
+      const [red, green, blue] = param.split(" ", 3);
+      await api.BackgroundColor(parseInt(red), parseInt(green), parseInt(blue));
+    },
+    documentation:
+      "change the color of the blade. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]",
+  },
+  {
+    parameter: "Color",
+    type: "String",
+    verified: true,
+    callback: async (api, param) => {
+      const [red, green, blue] = param.split(" ", 3);
+      await api.Color(parseInt(red), parseInt(green), parseInt(blue));
     },
     documentation:
       "change the color of the blade. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]",
