@@ -15,7 +15,7 @@ export async function help(_: SaberApi, param: string): Promise<void> {
   }
 
   if (param === "all") {
-    console.log(chalk.bold.cyan("UNVERIFIED saber commands (use at your own risk):"));
+    console.log(chalk.bold.red("UNVERIFIED saber commands (use at your own risk):"));
     for (const { parameter, documentation } of PARAMETERS.filter(({ verified }) => !verified)) {
       console.log(`  ${chalk.cyan(parameter)}: ${chalk.gray(documentation)}`);
     }

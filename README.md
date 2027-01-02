@@ -9,7 +9,7 @@ then accepts setting changes interactively on standard input.
 Use this application at your own risk. Incorrect settings or commands may damage or brick your saber, and in the worst
 case could cause a fire involving the battery or LEDs.
 
-Only few commands have been tested see [Parameters.md](Parameters.md) ; all other parameters are untested.
+Only few commands have been tested. Type command `@help all` for details
 
 ## Requirements
 
@@ -66,7 +66,7 @@ npm run tester -- AA:BB:CC:DD:EE:FF
 The script sends a timed sequence of power and color changes, with a few humorous Star Wars-themed messages along the
 way, and powers the saber off at the end.
 
-See [`Parameters.md`](Parameters.md) for all supported parameter names and their documented types.
+See command `@help` for all supported parameter names and their documented types.
 
 ## Connection process
 
@@ -78,9 +78,3 @@ lines until standard input closes, then disconnects.
 
 - `npm run build` compiles the TypeScript files into `dist/`.
 - `npm start -- <BLUETOOTH_ADDRESS>` runs the compiled application.
-
-## Project files
-
-- `saberController.ts` handles command-line arguments and interactive standard input.
-- `deviceCommunication.ts` implements BLE discovery, connection, authorization, setting writes, and disconnection.
-- `parameters.ts` contains the supported parameters used to validate input; `Parameters.md` documents their types.

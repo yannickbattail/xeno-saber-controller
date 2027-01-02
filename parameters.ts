@@ -41,7 +41,7 @@ export const PARAMETERS: ParameterDef[] = [
       await api.BackgroundColor(parseInt(red), parseInt(green), parseInt(blue));
     },
     documentation:
-      "change the color of the blade. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]",
+      "change the color of the blade. take 3 argument integers range 0-255: red, green, blue. ex: 200 0 255",
   },
   {
     parameter: "Color",
@@ -52,7 +52,7 @@ export const PARAMETERS: ParameterDef[] = [
       await api.Color(parseInt(red), parseInt(green), parseInt(blue));
     },
     documentation:
-      "change the color of the blade. take an array of 3 integer range 0-255: red, green, blue. ex: [200,0,255]",
+      "change the color of the blade. take 3 argument integers range 0-255: red, green, blue. ex: 200 0 255",
   },
   {
     parameter: "BattleMode",
