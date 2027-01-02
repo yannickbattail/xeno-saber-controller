@@ -50,8 +50,8 @@ export class SaberApi {
   }
 
   /** play sound/effect. value 1 (0 do nothing) */
-  async Blaster(value: boolean): Promise<void> {
-    return this.send("Blaster", value);
+  async Blaster(): Promise<void> {
+    return this.send("Blaster", true);
   }
 
   /**
@@ -87,8 +87,8 @@ export class SaberApi {
   }
 
   /** play clash/impact sound/effect. value 1 (0 do nothing) */
-  async Clash(value: boolean): Promise<void> {
-    return this.send("Clash", value);
+  async Clash(): Promise<void> {
+    return this.send("Clash", true);
   }
 
   /**
@@ -217,8 +217,8 @@ export class SaberApi {
   }
 
   /** play the Force sound/effect. value 1 (0 do nothing) */
-  async Force(value: boolean): Promise<void> {
-    return this.send("Force", value);
+  async Force(): Promise<void> {
+    return this.send("Force", true);
   }
 
   /**

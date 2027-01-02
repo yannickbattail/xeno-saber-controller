@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { PARAMETERS, type ParameterDef, type ParameterType } from "../parameters.js";
+import { type ParameterDef, PARAMETERS, type ParameterType } from "../parameters.js";
 import { SaberApi } from "../saberApi.js";
 
 function parameterFor(name: string): ParameterDef {
@@ -35,23 +35,40 @@ describe("parameter callbacks", () => {
   });
 
   it("dispatches every parameter to the matching SaberApi method", async () => {
-    const { api, methods } = createApiMock();
+    const apiMethodNames: Record<string, string> = {
+      DragStart: "Drag",
+      DragStop: "Drag",
+      LightOff: "PowerOn",
+      LightOn: "PowerOn",
+      LockupStart: "Lockup",
+      LockupStop: "Lockup",
+    };
+    const fixedArguments: Record<string, unknown[]> = {
+      DragStart: [true],
+      DragStop: [false],
+      LightOff: [false],
+      LightOn: [true],
+      LockupStart: [true],
+      LockupStop: [false],
+    };
     const values: Record<ParameterType, { input: string; expected: unknown }> = {
       String: { input: "a saber", expected: "a saber" },
       boolean: { input: "yes", expected: true },
       int: { input: "42", expected: 42 },
       JSONArray: { input: "[1, 2]", expected: [1, 2] },
+      none: { input: "", expected: "" },
     };
 
     for (const parameter of PARAMETERS) {
+      const { api, methods } = createApiMock();
       const { input, expected } = values[parameter.type];
       await parameter.callback(api, input);
-      const method = [...methods.entries()].find(
-        ([name]) => name.toLowerCase() === parameter.parameter.toLowerCase(),
-      )?.[1];
+      const apiMethodName = apiMethodNames[parameter.parameter] ?? parameter.parameter;
+      const method = [...methods.entries()].find(([name]) => name.toLowerCase() === apiMethodName.toLowerCase())?.[1];
       expect(method, `No API method called for ${parameter.parameter}`).toBeDefined();
       expect(method).toHaveBeenCalledTimes(1);
-      expect(method).toHaveBeenCalledWith(expected);
+      const expectedArguments = fixedArguments[parameter.parameter] ?? (parameter.type === "none" ? [] : [expected]);
+      expect(method).toHaveBeenCalledWith(...expectedArguments);
     }
   });
 
@@ -63,9 +80,7 @@ describe("parameter callbacks", () => {
 
   it("converts boolean values to booleans", async () => {
     const { api, methods } = createApiMock();
-    await parameterFor("Blaster").callback(api, "1");
     await parameterFor("BattleMode").callback(api, "FALSE");
-    expect(methods.get("Blaster")).toHaveBeenCalledWith(true);
     expect(methods.get("BattleMode")).toHaveBeenCalledWith(false);
   });
 

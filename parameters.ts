@@ -1,6 +1,6 @@
 import { CommandDef } from "./saberController.js";
 
-export type ParameterType = "String" | "boolean" | "int" | "JSONArray";
+export type ParameterType = "String" | "boolean" | "int" | "JSONArray" | "none";
 
 export type ParameterDef = CommandDef & {
   type: ParameterType;
@@ -63,11 +63,11 @@ export const PARAMETERS: ParameterDef[] = [
   },
   {
     parameter: "Blaster",
-    type: "boolean",
+    type: "none",
     verified: true,
     documentation: "play sound/effect. value 1 (0 do nothing)",
-    callback: async (api, param) => {
-      await api.Blaster(parseBoolean(param));
+    callback: async (api) => {
+      await api.Blaster();
     },
   },
   {
@@ -110,10 +110,10 @@ export const PARAMETERS: ParameterDef[] = [
   },
   {
     parameter: "Clash",
-    type: "boolean",
+    type: "none",
     verified: true,
-    callback: async (api, param) => {
-      await api.Clash(parseBoolean(param));
+    callback: async (api) => {
+      await api.Clash();
     },
     documentation: "play clash/impact sound/effect. value 1 (0 do nothing)",
   },
@@ -240,6 +240,24 @@ export const PARAMETERS: ParameterDef[] = [
     documentation: "play the drag sound/effect. value 1 start the effect, value 0 stop it",
   },
   {
+    parameter: "DragStart",
+    type: "none",
+    verified: true,
+    callback: async (api) => {
+      await api.Drag(true);
+    },
+    documentation: "Start the drag sound/effect.",
+  },
+  {
+    parameter: "DragStop",
+    type: "none",
+    verified: true,
+    callback: async (api) => {
+      await api.Drag(false);
+    },
+    documentation: "Stop the drag sound/effect.",
+  },
+  {
     parameter: "FastColorChanging",
     type: "boolean",
     verified: false,
@@ -271,10 +289,10 @@ export const PARAMETERS: ParameterDef[] = [
   },
   {
     parameter: "Force",
-    type: "boolean",
+    type: "none",
     verified: true,
-    callback: async (api, param) => {
-      await api.Force(parseBoolean(param));
+    callback: async (api) => {
+      await api.Force();
     },
     documentation: "play the Force sound/effect. value 1 (0 do nothing)",
   },
@@ -333,6 +351,24 @@ export const PARAMETERS: ParameterDef[] = [
       await api.Lockup(parseBoolean(param));
     },
     documentation: "play the lockup sound/effect. value 1 start the effect, value 0 stop it",
+  },
+  {
+    parameter: "LockupStart",
+    type: "none",
+    verified: true,
+    callback: async (api) => {
+      await api.Lockup(true);
+    },
+    documentation: "Start the lockup sound/effect.",
+  },
+  {
+    parameter: "LockupStop",
+    type: "none",
+    verified: true,
+    callback: async (api) => {
+      await api.Lockup(false);
+    },
+    documentation: "Stop the lockup sound/effect.",
   },
   {
     parameter: "MainBlade",
@@ -417,6 +453,24 @@ export const PARAMETERS: ParameterDef[] = [
     documentation: "Switch on or off the blade. values 0 or 1",
     callback: async (api, param) => {
       await api.PowerOn(parseBoolean(param));
+    },
+  },
+  {
+    parameter: "LightOn",
+    type: "none",
+    verified: true,
+    documentation: "Switch on the blade.",
+    callback: async (api) => {
+      await api.PowerOn(true);
+    },
+  },
+  {
+    parameter: "LightOff",
+    type: "none",
+    verified: true,
+    documentation: "Switch off the blade.",
+    callback: async (api) => {
+      await api.PowerOn(false);
     },
   },
   {
