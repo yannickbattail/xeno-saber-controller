@@ -49,3 +49,7 @@ export async function connect(api: SaberApi, param: string): Promise<void> {
 export async function disconnect(api: SaberApi): Promise<void> {
   await api.disconnect();
 }
+
+export async function quit(api: SaberApi): Promise<void> {
+  await api.disconnect();
+}

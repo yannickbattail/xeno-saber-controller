@@ -1,4 +1,4 @@
-import { connect, disconnect, help, print, scan, wait } from "./builtinFunctions.js";
+import { connect, disconnect, help, print, quit, scan, wait } from "./builtinFunctions.js";
 import { CommandDef } from "./saberController.js";
 
 export type BuiltInDef = CommandDef;
@@ -11,4 +11,5 @@ export const BUILT_IN: BuiltInDef[] = [
   { parameter: "@scan", documentation: "Scan for Bluetooth devices and print them.", callback: scan },
   { parameter: "@connect", documentation: "Connect to a Bluetooth device by address.", callback: connect },
   { parameter: "@disconnect", documentation: "Disconnect from the Bluetooth device.", callback: disconnect },
+  { parameter: "@quit", documentation: "Quit the application and disconnect from the device.", callback: quit },
 ];

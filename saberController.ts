@@ -68,6 +68,9 @@ async function communicateWithDevice(deviceAddress?: string): Promise<void> {
         const command = parseSettingLine(line);
         if (command) {
           await command.command.callback(api, command.arg);
+          if (command.command.parameter === "@quit") {
+            break;
+          }
         } else {
           console.warn(chalk.yellow(`Unknown command. Type @help for the list of commands`));
         }
