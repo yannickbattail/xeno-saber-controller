@@ -260,7 +260,9 @@ export class DeviceCommunication {
 
   private requireSettingsCharacteristic(): NodeBle.GattCharacteristic {
     if (!this.settingsCharacteristic) {
-      throw new Error("No saber is connected. Use the command `@scan` to find your saber and then `@connect AA:BB:CC:DD:EE:FF`");
+      throw new Error(
+        "No saber is connected. Use the command `@scan` to find your saber and then `@connect AA:BB:CC:DD:EE:FF`",
+      );
     }
     return this.settingsCharacteristic;
   }

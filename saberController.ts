@@ -17,9 +17,7 @@ export type CommandDef = {
 
 function checkAndParseArgs(args: string[]): string | undefined {
   if (args.length > 1) {
-    throw new Error(
-      "Usage: node saberController.js [BLUETOOTH_ADDRESS]; provide <command> <value> on each stdin line",
-    );
+    throw new Error("Usage: node saberController.js [BLUETOOTH_ADDRESS]; provide <command> <value> on each stdin line");
   }
   if (args.length === 0) {
     return undefined;

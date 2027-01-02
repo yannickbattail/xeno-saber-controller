@@ -12,4 +12,5 @@ export const BUILT_IN: BuiltInDef[] = [
   { parameter: "@connect", documentation: "Connect to a Bluetooth device by address.", callback: connect },
   { parameter: "@disconnect", documentation: "Disconnect from the Bluetooth device.", callback: disconnect },
   { parameter: "@quit", documentation: "Quit the application and disconnect from the device.", callback: quit },
+  { parameter: "@exit", documentation: "Quit the application and disconnect from the device.", callback: quit },
 ];

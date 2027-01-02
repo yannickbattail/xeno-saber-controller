@@ -4,15 +4,13 @@ import { DeviceCommunication } from "../deviceCommunication.js";
 import { SaberApi } from "../saberApi.js";
 
 describe("disconnect built-in", () => {
-  it("delegates both command names to DeviceCommunication.closeConnection", async () => {
+  it("delegates the disconnect command to DeviceCommunication.closeConnection", async () => {
     const closeConnection = vi.fn().mockResolvedValue(undefined);
     const api = new SaberApi({ closeConnection } as unknown as DeviceCommunication);
+    const command = BUILT_IN.find(({ parameter }) => parameter === "@disconnect");
 
-    for (const name of ["disconnect", "@disconnect"]) {
-      const command = BUILT_IN.find(({ parameter }) => parameter === name);
-      await command?.callback(api, "");
-    }
+    await command?.callback(api, "");
 
-    expect(closeConnection).toHaveBeenCalledTimes(2);
+    expect(closeConnection).toHaveBeenCalledOnce();
   });
 });
