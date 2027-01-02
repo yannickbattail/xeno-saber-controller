@@ -15,11 +15,14 @@ export type CommandDef = {
   callback: (api: SaberApi, param: string) => Promise<void>;
 };
 
-function checkAndParseArgs(args: string[]): string {
-  if (args.length !== 1) {
+function checkAndParseArgs(args: string[]): string | undefined {
+  if (args.length > 1) {
     throw new Error(
-      "Usage: node saberController.js <BLUETOOTH_ADDRESS>; provide <parameter> <value> on each stdin line",
+      "Usage: node saberController.js [BLUETOOTH_ADDRESS]; provide <command> <value> on each stdin line",
     );
+  }
+  if (args.length === 0) {
+    return undefined;
   }
   const deviceAddress = args[0].toUpperCase();
   if (!BLUETOOTH_ADDRESS.test(deviceAddress)) {
@@ -49,10 +52,12 @@ function parseSettingLine(line: string): { command: CommandDef; arg: string } | 
   return { command: matchedParameter, arg: match[2] ?? "" };
 }
 
-async function communicateWithDevice(deviceAddress: string): Promise<void> {
+async function communicateWithDevice(deviceAddress?: string): Promise<void> {
   const device = new DeviceCommunication();
   try {
-    await device.initConnection(deviceAddress);
+    if (deviceAddress) {
+      await device.initConnection(deviceAddress);
+    }
     const api = new SaberApi(device);
     console.log(chalk.cyan(`Waiting for commands. type ${chalk.bold("@help")} for the list of commands`));
     const input = createInterface({ input: process.stdin, output: process.stdout, crlfDelay: Infinity });

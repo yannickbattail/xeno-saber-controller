@@ -7,6 +7,14 @@ export class SaberApi {
     return this.device.scan();
   }
 
+  async connect(deviceAddress: string): Promise<void> {
+    return this.device.initConnection(deviceAddress);
+  }
+
+  async disconnect(): Promise<void> {
+    return this.device.closeConnection();
+  }
+
   /** I used in the Authorization step an also `HandShake`. You dont need to use it. */
   async Authorize(value: string): Promise<void> {
     return this.send("Authorize", value);

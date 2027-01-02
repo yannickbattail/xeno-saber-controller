@@ -37,3 +37,15 @@ export async function print(_: SaberApi, message: string): Promise<void> {
 export async function scan(api: SaberApi): Promise<void> {
   await api.scan();
 }
+
+export async function connect(api: SaberApi, param: string): Promise<void> {
+  const address = param.trim().toUpperCase();
+  if (!/^[0-9a-f]{2}(?::[0-9a-f]{2}){5}$/i.test(address)) {
+    throw new Error("Usage: connect <BLUETOOTH_ADDRESS> (AA:BB:CC:DD:EE:FF)");
+  }
+  await api.connect(address);
+}
+
+export async function disconnect(api: SaberApi): Promise<void> {
+  await api.disconnect();
+}

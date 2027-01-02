@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import NodeBle from "node-ble";
 import { BUILT_IN } from "../builtIn.js";
 import { DeviceCommunication } from "../deviceCommunication.js";
 import { SaberApi } from "../saberApi.js";
@@ -17,6 +18,33 @@ describe("@scan built-in", () => {
     await scan?.callback(api, "");
 
     expect(device.scan).toHaveBeenCalledOnce();
+  });
+
+  it("initializes Bluetooth for scanning and reuses it for a later connection", async () => {
+    vi.useFakeTimers();
+    const adapter = {
+      isDiscovering: vi.fn().mockResolvedValueOnce(false).mockResolvedValue(true),
+      startDiscovery: vi.fn().mockResolvedValue(undefined),
+      stopDiscovery: vi.fn().mockResolvedValue(undefined),
+      devices: vi.fn().mockResolvedValue([]),
+      waitDevice: vi.fn().mockRejectedValue(new Error("device not found")),
+    };
+    const defaultAdapter = vi.fn().mockResolvedValue(adapter);
+    const destroy = vi.fn();
+    vi.spyOn(NodeBle, "createBluetooth").mockReturnValue({
+      bluetooth: { defaultAdapter },
+      destroy,
+    } as unknown as ReturnType<typeof NodeBle.createBluetooth>);
+    const communication = new DeviceCommunication();
+
+    const scanning = communication.scan();
+    await vi.advanceTimersByTimeAsync(5_000);
+    await scanning;
+
+    await expect(communication.initConnection("AA:BB:CC:DD:EE:FF")).rejects.toThrow("device not found");
+    expect(defaultAdapter).toHaveBeenCalledOnce();
+    expect(adapter.waitDevice).toHaveBeenCalledOnce();
+    expect(destroy).toHaveBeenCalledOnce();
   });
 
   it("prints discovered device names and addresses, then stops its discovery session", async () => {

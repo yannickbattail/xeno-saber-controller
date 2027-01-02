@@ -89,15 +89,12 @@ export class DeviceCommunication {
   }
 
   async initConnection(deviceAddress: string): Promise<void> {
-    if (this.destroyBluetooth) {
+    if (this.device) {
       throw new Error("Device connection is already initialized.");
     }
 
-    const { bluetooth, destroy } = NodeBle.createBluetooth();
-    this.destroyBluetooth = destroy;
+    const adapter = await this.initializeAdapter();
     try {
-      const adapter = await bluetooth.defaultAdapter();
-      this.adapter = adapter;
       console.log(chalk.cyan("Scanning for Bluetooth devices..."));
 
       let startedDiscovery = false;
@@ -145,10 +142,7 @@ export class DeviceCommunication {
   }
 
   async scan(): Promise<void> {
-    const adapter = this.adapter;
-    if (!adapter) {
-      throw new Error("Bluetooth adapter has not been initialized.");
-    }
+    const adapter = await this.initializeAdapter();
 
     console.log(chalk.cyan("Scanning for Bluetooth devices..."));
     let startedDiscovery = false;
@@ -186,14 +180,35 @@ export class DeviceCommunication {
     }
   }
 
+  private async initializeAdapter(): Promise<NodeBle.Adapter> {
+    if (this.adapter) {
+      return this.adapter;
+    }
+
+    const { bluetooth, destroy } = NodeBle.createBluetooth();
+    this.destroyBluetooth = destroy;
+    try {
+      this.adapter = await bluetooth.defaultAdapter();
+      return this.adapter;
+    } catch (error) {
+      this.destroyBluetooth = null;
+      destroy();
+      throw error;
+    }
+  }
+
   async sendParameter(parameterName: string, parameterValue: string): Promise<void> {
-    const characteristic = this.requireSettingsCharacteristic();
-    const jsonSettingValue = this.parseJsonValue(parameterValue);
-    console.log(chalk.yellow(`sending parameter ${parameterName}: ${parameterValue}`));
-    await this.writeJson(characteristic, parameterName, jsonSettingValue, "command");
-    if (this.settingsCharacteristic) {
-      const characteristicReturn = (await this.settingsCharacteristic.readValue()).toString("utf8");
-      console.log(`return ${characteristicReturn}`);
+    try {
+      const characteristic = this.requireSettingsCharacteristic();
+      const jsonSettingValue = this.parseJsonValue(parameterValue);
+      console.log(chalk.yellow(`sending parameter ${parameterName}: ${parameterValue}`));
+      await this.writeJson(characteristic, parameterName, jsonSettingValue, "command");
+      if (this.settingsCharacteristic) {
+        const characteristicReturn = (await this.settingsCharacteristic.readValue()).toString("utf8");
+        console.log(`return ${characteristicReturn}`);
+      }
+    } catch (e) {
+      console.log(chalk.red(e instanceof Error ? e.message : String(e)));
     }
   }
 
@@ -245,7 +260,7 @@ export class DeviceCommunication {
 
   private requireSettingsCharacteristic(): NodeBle.GattCharacteristic {
     if (!this.settingsCharacteristic) {
-      throw new Error("Device connection has not been initialized.");
+      throw new Error("No saber is connected. Use the command `@scan` to find your saber and then `@connect AA:BB:CC:DD:EE:FF`");
     }
     return this.settingsCharacteristic;
   }
